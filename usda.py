@@ -7,18 +7,22 @@ api_key = os.getenv("USDA_API_KEY")
 
 def search_food(query):
     url = "https://api.nal.usda.gov/fdc/v1/foods/search"
-    params = {"api_key": api_key, "query": query, "pageSize": 1}
+    params = {"api_key": api_key, "query": query, "pageSize": 5}
     data = requests.get(url, params=params).json()
-    food = data["foods"][0]
 
-    protein = 0
-    calories = 0
-    for nutrient in food["foodNutrients"]:
-        if nutrient["nutrientName"] == "Protein":
-            protein = nutrient["value"]
-        if nutrient["nutrientName"] == "Energy":
-            calories = nutrient["value"]
+    for food in data["foods"]:
+        protein = 0
+        calories = 0
+        for nutrient in food["foodNutrients"]:
+            if nutrient["nutrientName"] == "Protein":
+                protein = nutrient["value"]
+            if nutrient["nutrientName"] == "Energy":
+                calories = nutrient["value"]
+        if protein > 0 and calories > 0:
+            return {"name": food["description"], "protein": protein, "calories": calories}
 
-    return {"name": food["description"], "protein": protein, "calories": calories}
+    return {"name": query, "protein": 0, "calories": 0}
 
-print(search_food("salmon"))
+if __name__ == "__main__":
+    print(search_food("salmon"))
+
