@@ -1,19 +1,25 @@
 from usda import search_food
 from meals import meal_totals
 
-meal1 = [search_food("eggs"), search_food("greek yogurt"), search_food("oats")]
-meal2 = [search_food("chicken breast"), search_food("sweet potato"), search_food("broccoli")]
-meal3 = [search_food("salmon"), search_food("brown rice"), search_food("black beans")]
-meal4 = [search_food("almond milk"), search_food("banana"), search_food("peanut butter")]
+day = {
+    "Meal 1": [("almond milk", 300), ("greek yogurt plain nonfat", 100), ("mixed berries", 150), ("honey", 10), ("egg raw", 112), ("sourdough bread", 50), ("red bell pepper raw", 150), ("kimchi", 70)],
+    "Meal 2": [("chicken thigh", 60), ("spinach", 100), ("brown rice cooked", 90), ("sweet potato", 215), ("broccoli", 100), ("olive oil", 5)],
+    "Pre-Workout": [("rice cakes lightly salted", 27), ("greek yogurt plain nonfat", 210), ("banana raw", 100), ("honey", 15)],
+    "Intra-Workout": [{"name": "Dextrose", "protein": 0, "calories": 183}],
+    "Meal 3": [("salmon canned sockeye", 80), ("brown rice cooked", 210), ("black beans canned drained", 80), ("carrots", 100)],
+    "Meal 4": [("almond milk unsweetened", 450), ("kiwi", 250), ("oats rolled", 30), ("chia seeds", 7), ("honey", 15)],
+}
 
 day_protein = 0
 day_calories = 0
 
-for meal, name in [(meal1, "Meal 1"), (meal2, "Meal 2"), (meal3, "Meal 3"), (meal4, "Meal 4")]:
-    protein, calories = meal_totals(meal)
+for name, items in day.items():
+    foods = [item if isinstance(item, dict) else search_food(item[0], item[1]) for item in items]
+    protein, calories = meal_totals(foods)
     print(f"{name} - Protein: {protein}g, Calories: {calories}")
     day_protein += protein
     day_calories += calories
 
 print(f"Day - Protein: {day_protein}g, Calories: {day_calories}")
 print("Target: 130g protein, 2600 calories")
+print("Cronometer Training Day: 131.7g protein, 2612 calories")
