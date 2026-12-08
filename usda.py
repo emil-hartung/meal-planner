@@ -5,7 +5,7 @@ from dotenv import load_dotenv
 load_dotenv()
 api_key = os.getenv("USDA_API_KEY")
 
-def search_food(query):
+def search_food(query, grams=100):
     url = "https://api.nal.usda.gov/fdc/v1/foods/search"
     params = {"api_key": api_key, "query": query, "pageSize": 5}
     data = requests.get(url, params=params).json()
@@ -19,7 +19,7 @@ def search_food(query):
             if nutrient["nutrientName"] == "Energy":
                 calories = nutrient["value"]
         if protein > 0 and calories > 0:
-            return {"name": food["description"], "protein": protein, "calories": calories}
+            return {"name": food["description"], "protein": protein * grams / 100, "calories": calories * grams / 100}
 
     return {"name": query, "protein": 0, "calories": 0}
 
