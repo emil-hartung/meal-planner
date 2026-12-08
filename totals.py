@@ -13,3 +13,8 @@ for food in foods:
 
 print(f"Protein: {total_protein}g")
 print(f"Calories: {total_calories}")
+
+if total_protein >= 40:
+    print("Protein target hit")
+else:
+    print("Need more protein")
