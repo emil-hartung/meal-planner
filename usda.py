@@ -4,7 +4,11 @@ import requests
 from dotenv import load_dotenv
 
 load_dotenv()
-api_key = os.getenv("USDA_API_KEY")
+try:
+    import streamlit as st
+    API_KEY = st.secrets["USDA_API_KEY"]
+except Exception:
+    API_KEY = os.getenv("USDA_API_KEY")
 
 CACHE_FILE = "foods_cache.json"
 cache = {}
