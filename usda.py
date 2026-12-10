@@ -1,11 +1,26 @@
 import os
+import json
 import requests
 from dotenv import load_dotenv
 
 load_dotenv()
 api_key = os.getenv("USDA_API_KEY")
 
+CACHE_FILE = "foods_cache.json"
+cache = {}
+if os.path.exists(CACHE_FILE):
+    with open(CACHE_FILE) as f:
+        cache = json.load(f)
+
+def save_cache():
+    with open(CACHE_FILE, "w") as f:
+        json.dump(cache, f)
+
 def search_food(query, grams=100):
+    key = f"{query}|{grams}"
+    if key in cache:
+        return cache[key]
+
     url = "https://api.nal.usda.gov/fdc/v1/foods/search"
     params = {"api_key": api_key, "query": query, "pageSize": 5}
     data = requests.get(url, params=params).json()
@@ -19,11 +34,16 @@ def search_food(query, grams=100):
             if nutrient["nutrientName"] == "Energy" and nutrient["unitName"] == "KCAL":
                 calories = nutrient["value"]
         if calories > 0:
-            return {"name": food["description"], "protein": protein * grams / 100, "calories": calories * grams / 100}
+            result = {"name": food["description"], "protein": protein * grams / 100, "calories": calories * grams / 100}
+            cache[key] = result
+            save_cache()
+            return result
 
-    return {"name": query, "protein": 0, "calories": 0}
+    result = {"name": query, "protein": 0, "calories": 0}
+    cache[key] = result
+    save_cache()
+    return result
 
 if __name__ == "__main__":
-    print(search_food("greek yogurt"))
-    print(search_food("rice cakes"))
-
+    print(search_food("salmon"))
+    
