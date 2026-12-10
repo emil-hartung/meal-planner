@@ -1,5 +1,7 @@
 # Meal Planner
 
+Live app: https://custom-meal-planner.streamlit.app
+
 A 1-day meal planner using live USDA FoodData Central data, built for my own Training and Rest days.
 
 ## What it does
