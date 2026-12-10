@@ -18,7 +18,7 @@ def save_cache():
 
 def search_food(query, grams=100):
     key = f"{query}|{grams}"
-    if key in cache:
+    if key in cache and "carbs" in cache[key]:
         return cache[key]
 
     url = "https://api.nal.usda.gov/fdc/v1/foods/search"
@@ -28,18 +28,27 @@ def search_food(query, grams=100):
     for food in data["foods"]:
         protein = 0
         calories = 0
+        carbs = 0
+        fat = 0
+        fibre = 0
         for nutrient in food["foodNutrients"]:
             if nutrient["nutrientName"] == "Protein":
                 protein = nutrient["value"]
             if nutrient["nutrientName"] == "Energy" and nutrient["unitName"] == "KCAL":
                 calories = nutrient["value"]
+            if nutrient["nutrientName"] == "Carbohydrate, by difference":
+                carbs = nutrient["value"]
+            if nutrient["nutrientName"] == "Total lipid (fat)":
+                fat = nutrient["value"]
+            if nutrient["nutrientName"] == "Fiber, total dietary":
+                fibre = nutrient["value"]
         if calories > 0:
-            result = {"name": food["description"], "protein": protein * grams / 100, "calories": calories * grams / 100}
+            result = {"name": food["description"], "protein": protein * grams / 100, "calories": calories * grams / 100, "carbs": carbs * grams / 100, "fat": fat * grams / 100, "fibre": fibre * grams / 100}
             cache[key] = result
             save_cache()
             return result
 
-    result = {"name": query, "protein": 0, "calories": 0}
+    result = {"name": query, "protein": 0, "calories": 0, "carbs": 0, "fat": 0, "fibre": 0}
     cache[key] = result
     save_cache()
     return result

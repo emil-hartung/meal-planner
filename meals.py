@@ -1,10 +1,9 @@
 def meal_totals(foods):
-    total_protein = 0
-    total_calories = 0
+    totals = {"protein": 0, "calories": 0, "carbs": 0, "fat": 0, "fibre": 0}
     for food in foods:
-        total_protein += food["protein"]
-        total_calories += food["calories"]
-    return total_protein, total_calories
+        for key in totals:
+            totals[key] += food.get(key, 0)
+    return totals
 
 meal2 = [
     {"name": "chicken breast", "protein": 31, "calories": 165},
@@ -18,8 +17,8 @@ meal3 = [
     {"name": "black beans", "protein": 7, "calories": 105},
 ]
 
-protein2, calories2 = meal_totals(meal2)
-print(f"Meal 2 - Protein: {protein2}g, Calories: {calories2}")
+meal2_totals = meal_totals(meal2)
+print(f"Meal 2 - Protein: {meal2_totals['protein']}g, Calories: {meal2_totals['calories']}")
 
-protein3, calories3 = meal_totals(meal3)
-print(f"Meal 3 - Protein: {protein3}g, Calories: {calories3}")
+meal3_totals = meal_totals(meal3)
+print(f"Meal 3 - Protein: {meal3_totals['protein']}g, Calories: {meal3_totals['calories']}")
