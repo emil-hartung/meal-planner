@@ -2,10 +2,22 @@ import streamlit as st
 from usda import search_food
 from meals import meal_totals
 from db import search_db
+from generate import generate_day
 
 st.title("Meal Planner")
 st.write("Live USDA totals for your Training and Rest days.")
 st.subheader("Search foods")
+st.subheader("Generate a new day")
+if st.button("Generate a day"):
+    day, totals = generate_day()
+    for name, foods in day.items():
+        st.write(f"**{name}**")
+        for food in foods:
+            st.write(f"{food['name']} - {food['protein']:.1f}g protein, {food['calories']:.1f} kcal, {food['carbs']:.1f}g carbs, {food['fat']:.1f}g fat, {food['fibre']:.1f}g fibre")
+        meal = meal_totals(foods)
+        st.write(f"Meal total: {meal['protein']:.1f}g protein, {meal['calories']:.1f} kcal, {meal['carbs']:.1f}g carbs, {meal['fat']:.1f}g fat, {meal['fibre']:.1f}g fibre")
+    st.subheader(f"Day total: {totals['protein']:.1f}g protein, {totals['calories']:.1f} kcal, {totals['carbs']:.1f}g carbs, {totals['fat']:.1f}g fat, {totals['fibre']:.1f}g fibre")
+    st.write("Target: 130g protein, 2600 calories, 408g carbs, 50g fat, 50g fibre")
 query = st.text_input("Food name")
 if st.button("Search"):
     results = search_db(query)
