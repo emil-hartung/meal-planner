@@ -17,8 +17,8 @@ meal3 = [
     {"name": "black beans", "protein": 7, "calories": 105},
 ]
 
-meal2_totals = meal_totals(meal2)
-print(f"Meal 2 - Protein: {meal2_totals['protein']}g, Calories: {meal2_totals['calories']}")
-
-meal3_totals = meal_totals(meal3)
-print(f"Meal 3 - Protein: {meal3_totals['protein']}g, Calories: {meal3_totals['calories']}")
+if __name__ == "__main__":
+    meal2_totals = meal_totals(meal2)
+    meal3_totals = meal_totals(meal3)
+    print(f"Meal 2 - Protein: {meal2_totals['protein']}g, Calories: {meal2_totals['calories']}")
+    print(f"Meal 3 - Protein: {meal3_totals['protein']}g, Calories: {meal3_totals['calories']}")
