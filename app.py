@@ -7,6 +7,15 @@ from generate import generate_day
 st.title("Meal Planner")
 st.write("Live USDA totals for your Training and Rest days.")
 st.subheader("Search foods")
+query = st.text_input("Food name")
+if st.button("Search"):
+    results = search_db(query)
+    if results:
+        for food in results:
+            st.write(f"{food['name']} - {food['protein']:.1f}g protein, {food['calories']:.1f} kcal, {food['carbs']:.1f}g carbs, {food['fat']:.1f}g fat, {food['fibre']:.1f}g fibre (per 100g)")
+    else:
+        st.write("No foods found")
+
 st.subheader("Generate a new day")
 if st.button("Generate a day"):
     day, totals = generate_day()
@@ -18,14 +27,6 @@ if st.button("Generate a day"):
         st.write(f"Meal total: {meal['protein']:.1f}g protein, {meal['calories']:.1f} kcal, {meal['carbs']:.1f}g carbs, {meal['fat']:.1f}g fat, {meal['fibre']:.1f}g fibre")
     st.subheader(f"Day total: {totals['protein']:.1f}g protein, {totals['calories']:.1f} kcal, {totals['carbs']:.1f}g carbs, {totals['fat']:.1f}g fat, {totals['fibre']:.1f}g fibre")
     st.write("Target: 130g protein, 2600 calories, 408g carbs, 50g fat, 50g fibre")
-query = st.text_input("Food name")
-if st.button("Search"):
-    results = search_db(query)
-    if results:
-        for food in results:
-            st.write(f"{food['name']} - {food['protein']:.1f}g protein, {food['calories']:.1f} kcal, {food['carbs']:.1f}g carbs, {food['fat']:.1f}g fat, {food['fibre']:.1f}g fibre (per 100g)")
-    else:
-        st.write("No foods found")
 
 training_day = {
     "Meal 1": [("almond milk unsweetened", 300), ("greek yogurt plain nonfat", 100), ("mixed berries", 150), ("honey", 10), ("egg raw", 112), ("sourdough bread", 50), ("red bell pepper raw", 150), ("kimchi", 70)],
