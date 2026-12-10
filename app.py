@@ -25,18 +25,27 @@ day_type = st.selectbox("Choose a day", ["Training Day", "Rest Day"])
 day = training_day if day_type == "Training Day" else rest_day
 
 if st.button("Calculate day"):
-    day_protein = 0
-    day_calories = 0
-    for name, items in day.items():
-        foods = [item if isinstance(item, dict) else search_food(item[0], item[1]) for item in items]
-        protein, calories = meal_totals(foods)
-        st.write(f"{name} - Protein: {protein}g, Calories: {calories}")
-        day_protein += protein
-        day_calories += calories
-    st.subheader(f"Day - Protein: {day_protein}g, Calories: {day_calories}")
-    st.write("Target: 130g protein, 2600 calories")
-    if day_protein >= 130:
-        st.success("Protein target hit")
-    else:
-        st.write(f"Need {130 - day_protein:.1f}g more protein")
-        
+    with st.spinner("Calculating from USDA..."):
+        day_protein = 0
+        day_calories = 0
+        for name, items in day.items():
+            foods = [item if isinstance(item, dict) else search_food(item[0], item[1]) for item in items]
+            protein, calories = meal_totals(foods)
+            st.subheader(name)
+            for food in foods:
+                st.write(f"- {food['name']} - {food['protein']:.1f}g protein, {food['calories']:.1f} kcal")
+            st.write(f"**{name} total: {protein:.1f}g protein, {calories:.1f} kcal**")
+            day_protein += protein
+            day_calories += calories
+
+        st.subheader(f"Day total: {day_protein:.1f}g protein, {day_calories:.1f} kcal")
+        st.write("Target: 130g protein, 2600 calories")
+        st.write("Protein")
+        st.progress(min(day_protein / 130, 1.0))
+        st.write("Calories")
+        st.progress(min(day_calories / 2600, 1.0))
+        if day_protein >= 130:
+            st.success("Protein target hit")
+        else:
+            st.write(f"Need {130 - day_protein:.1f}g more protein")
+            
