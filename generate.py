@@ -20,7 +20,9 @@ def scale(food, grams):
         "fibre": food["fibre"] * grams / 100,
     }
 
-def generate_day():
+def generate_day(target_protein=130, target_calories=2600):
+    protein_grams = int(120 * target_protein / 130)
+    carb_grams = int(350 * target_calories / 2600)
     proteins = get_foods("SELECT * FROM foods WHERE protein >= 15 ORDER BY protein * 1.0 / calories DESC LIMIT 5")
     carbs = get_foods("SELECT * FROM foods WHERE carbs >= 20 AND carbs <= 40 AND calories < 200 ORDER BY carbs DESC LIMIT 5")
     vegs = get_foods("SELECT * FROM foods WHERE calories < 50 ORDER BY fibre DESC LIMIT 5")
@@ -29,8 +31,8 @@ def generate_day():
     day = {"Meal 1": [], "Meal 2": [], "Meal 3": [], "Meal 4": []}
     for i, meal_name in enumerate(day):
         day[meal_name] = [
-            scale(proteins[i % len(proteins)], 120),
-            scale(carbs[i % len(carbs)], 350),
+            scale(proteins[i % len(proteins)], protein_grams),
+            scale(carbs[i % len(carbs)], carb_grams),
             scale(vegs[i % len(vegs)], 100),
             scale(fats[i % len(fats)], 10),
         ]

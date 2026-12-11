@@ -17,8 +17,10 @@ if st.button("Search"):
         st.write("No foods found")
 
 st.subheader("Generate a new day")
+target_protein = st.slider("Target protein (g)", 80, 200, 130)
+target_calories = st.slider("Target calories", 1800, 3500, 2600)
 if st.button("Generate a day"):
-    day, totals = generate_day()
+    day, totals = generate_day(target_protein, target_calories)
     for name, foods in day.items():
         st.write(f"**{name}**")
         for food in foods:
@@ -26,8 +28,8 @@ if st.button("Generate a day"):
         meal = meal_totals(foods)
         st.write(f"Meal total: {meal['protein']:.1f}g protein, {meal['calories']:.1f} kcal, {meal['carbs']:.1f}g carbs, {meal['fat']:.1f}g fat, {meal['fibre']:.1f}g fibre")
     st.subheader(f"Day total: {totals['protein']:.1f}g protein, {totals['calories']:.1f} kcal, {totals['carbs']:.1f}g carbs, {totals['fat']:.1f}g fat, {totals['fibre']:.1f}g fibre")
-    st.write("Target: 130g protein, 2600 calories, 408g carbs, 50g fat, 50g fibre")
-
+    st.write(f"Target: {target_protein}g protein, {target_calories} calories, 408g carbs, 50g fat, 50g fibre")
+    
 training_day = {
     "Meal 1": [("almond milk unsweetened", 300), ("greek yogurt plain nonfat", 100), ("mixed berries", 150), ("honey", 10), ("egg raw", 112), ("sourdough bread", 50), ("red bell pepper raw", 150), ("kimchi", 70)],
     "Meal 2": [("chicken thigh", 60), ("spinach", 100), ("brown rice cooked", 90), ("sweet potato", 215), ("broccoli", 100), ("olive oil", 5)],
