@@ -13,6 +13,7 @@ def get_foods(sql):
 def scale(food, grams):
     return {
         "name": food["name"],
+        "grams": grams,
         "protein": food["protein"] * grams / 100,
         "calories": food["calories"] * grams / 100,
         "carbs": food["carbs"] * grams / 100,
