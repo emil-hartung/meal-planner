@@ -6,10 +6,11 @@ A 1-day meal planner using live USDA FoodData Central data, built for my own Tra
 
 ## What it does
 
-- Pick Training Day or Rest Day in the browser
-- Calculates protein and calories per meal and for the whole day, live from USDA
-- Compares to my targets: 130g protein, 2600 calories
-- Caches USDA results in `foods_cache.json`, so the second run is instant
+- Set calorie (1800–3500) and protein (80–200g) targets with sliders
+- Generates a 1-day plan from 100 foods stored in SQLite (`foods.db`), built from USDA FoodData Central
+- Shows per-meal and daily totals for calories, protein, carbs, fat, and fibre vs. targets
+- Produces a grocery list totalling grams per food
+- Also includes my own Training/Rest day plans, validated against Cronometer (within 27 kcal)
 
 ## Accuracy
 
