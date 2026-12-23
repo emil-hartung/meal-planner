@@ -22,27 +22,30 @@ def scale(food, grams):
     }
 
 def generate_day(target_protein=130, target_calories=2600):
-    protein_grams = int(120 * target_protein / 130)
-    carb_grams = int(350 * target_calories / 2600)
+    protein_grams = 120 * target_protein / 130
+    carb_grams = 350 * target_calories / 2600
     proteins = get_foods("SELECT * FROM foods WHERE protein >= 15 ORDER BY protein * 1.0 / calories DESC LIMIT 5")
     carbs = get_foods("SELECT * FROM foods WHERE carbs >= 20 AND carbs <= 40 AND calories < 200 ORDER BY carbs DESC LIMIT 5")
     vegs = get_foods("SELECT * FROM foods WHERE calories < 50 ORDER BY fibre DESC LIMIT 5")
     fats = get_foods("SELECT * FROM foods WHERE fat >= 50 ORDER BY fat DESC LIMIT 5")
 
-    day = {"Meal 1": [], "Meal 2": [], "Meal 3": [], "Meal 4": []}
-    for i, meal_name in enumerate(day):
-        day[meal_name] = [
-            scale(proteins[i % len(proteins)], protein_grams),
-            scale(carbs[i % len(carbs)], carb_grams),
-            scale(vegs[i % len(vegs)], 100),
-            scale(fats[i % len(fats)], 10),
-        ]
-
-    totals = {"protein": 0, "calories": 0, "carbs": 0, "fat": 0, "fibre": 0}
-    for foods in day.values():
-        meal = meal_totals(foods)
-        for key in totals:
-            totals[key] += meal[key]
+    for _ in range(10):
+        day = {"Meal 1": [], "Meal 2": [], "Meal 3": [], "Meal 4": []}
+        for i, meal_name in enumerate(day):
+            day[meal_name] = [
+                scale(proteins[i % len(proteins)], protein_grams),
+                scale(carbs[i % len(carbs)], carb_grams),
+                scale(vegs[i % len(vegs)], 100),
+                scale(fats[i % len(fats)], 10),
+            ]
+        totals = {"protein": 0, "calories": 0, "carbs": 0, "fat": 0, "fibre": 0}
+        for foods in day.values():
+            meal = meal_totals(foods)
+            for key in totals:
+                totals[key] += meal[key]
+        # Rescale portions toward targets, then rebuild
+        protein_grams *= target_protein / totals["protein"]
+        carb_grams *= target_calories / totals["calories"]
     return day, totals
 
 if __name__ == "__main__":
@@ -53,5 +56,5 @@ if __name__ == "__main__":
         for food in foods:
             print(f"  - {food['name']} - {food['protein']:.1f}g protein, {food['calories']:.1f} kcal")
     print(f"Day - Protein: {totals['protein']:.1f}g, Calories: {totals['calories']:.1f}, Carbs: {totals['carbs']:.1f}g, Fat: {totals['fat']:.1f}g, Fibre: {totals['fibre']:.1f}g")
-    print("Target: 130g protein, 2600 calories, 408g carbs, 50g fat, 50g fibre")
+    print("Target: 130g protein, 2600 calories")
     

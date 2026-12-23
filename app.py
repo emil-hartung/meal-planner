@@ -28,7 +28,9 @@ if st.button("Generate a day"):
         meal = meal_totals(foods)
         st.write(f"Meal total: {meal['protein']:.1f}g protein, {meal['calories']:.1f} kcal, {meal['carbs']:.1f}g carbs, {meal['fat']:.1f}g fat, {meal['fibre']:.1f}g fibre")
     st.subheader(f"Day total: {totals['protein']:.1f}g protein, {totals['calories']:.1f} kcal, {totals['carbs']:.1f}g carbs, {totals['fat']:.1f}g fat, {totals['fibre']:.1f}g fibre")
-    st.write(f"Target: {target_protein}g protein, {target_calories} calories, 408g carbs, 50g fat, 50g fibre")
+    st.write(f"Target: {target_protein}g protein, {target_calories} calories")
+    if abs(totals['calories'] - target_calories) / target_calories > 0.05 or totals['protein'] < 0.95 * target_protein:
+        st.warning("Couldn't hit both targets with the current foods — closest plan shown.")
     st.subheader("Grocery list")
     grocery = {}
     for foods in day.values():
